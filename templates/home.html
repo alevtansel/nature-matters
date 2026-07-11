@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eco News Hub</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">
+    <a href="/">
+        <img src="/static/images/navbar-logo.png" alt="Nature Matters">
+    </a>
+</div>
+    
+   <nav>
+        <a href="/">Home</a>
+        <a href="#climate">Climate</a>
+        <a href="#conservation">Conservation</a>
+        <a href="#environment">Environment</a>
+        <a href="#wildlife">Wildlife</a>
+        <a href="#petitions">Petitions</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Stay Informed. Save Our Planet.</h1>
+        <p> Real-time environmental news, climate updates,<br>
+    wildlife stories and conservation alerts.</p>
+        <a href="#petitions" class="hero-btn">Take Action</a>
+    </div>
+</section>
+
+<main class="page-wrapper">
+
+
+<section>
+    
+  <section class="latest-news-section">
+
+    <h2 class="section-title">Latest Environmental News</h2>
+
+    <div class="news-grid">
+
+        {% set categories = [
+            ("climate", "CLIMATE", "/static/images/climate1.jpg", "🌍", "/climate"),
+            ("conservation", "CONSERVATION", "/static/images/conservation1.jpg", "🌲", "/conservation"),
+            ("environment", "ENVIRONMENT", "/static/images/environment1.jpg", "🌿", "/environment"),
+            ("wildlife", "WILDLIFE", "/static/images/wildlife1.jpg", "🦁", "/wildlife")
+        ] %}
+
+        {% for key, label, image, icon, page_url in categories %}
+        {% set item = news_groups[key][0] %}
+
+        <article class="news-card" id="{{ key }}">
+
+            <img src="{{ image }}" alt="{{ label }}">
+
+            <div class="news-card-content">
+
+                <span>{{ icon }} {{ label }}</span>
+
+               
+             <a href="{{ item.link }}" target="_blank" class="news-title-link">
+              <h3>{{ item.title }}</h3>
+              </a>
+
+                <p>{{ item.summary }}</p>
+
+                <div class="news-card-bottom">
+
+                    <small>{{ item.published }}</small>
+
+                    <a href="{{ item.trusted_search_url }}" target="_blank" class="read-more-link">
+                    Read More 
+                    </a>
+                </div>
+
+            </div>
+
+        </article>
+
+        {% endfor %}
+
+    </div>
+ </section>
+
+<section class="nm-categories-section">
+    <h2>Explore Categories</h2>
+
+    <div class="nm-category-grid">
+
+        <a href="/climate" class="nm-category-box">
+            <div class="nm-category-icon">
+                <i class="fa-solid fa-cloud"></i>
+            </div>
+            <div>
+                <h3>Climate</h3>
+                <p>Search climate news and updates.</p>
+            </div>
+        </a>
+
+        <a href="/conservation" class="nm-category-box">
+            <div class="nm-category-icon">
+                <i class="fa-solid fa-leaf"></i>
+            </div>
+            <div>
+                <h3>Conservation</h3>
+                <p>Search conservation and nature stories.</p>
+            </div>
+        </a>
+
+        <a href="/environment" class="nm-category-box">
+            <div class="nm-category-icon">
+                <i class="fa-solid fa-tree"></i>
+            </div>
+            <div>
+                <h3>Environment</h3>
+                <p>Search environmental news and solutions.</p>
+            </div>
+        </a>
+
+        <a href="/wildlife" class="nm-category-box">
+            <div class="nm-category-icon nm-wildlife-icon">
+                <i class="fa-solid fa-paw"></i>
+            </div>
+            <div>
+                <h3>Wildlife</h3>
+                <p>Search wildlife and animal stories.</p>
+            </div>
+        </a>
+
+    </div>
+</section>
+
+
+    <section class="petition-box" id="petitions">
+        <div>
+            <h2>Make a Difference</h2>
+            <p>Support environmental petitions and take action for nature, wildlife and the planet.</p>
+        </div>
+        <a href="https://www.care2.com/" target="_blank">View petitions on Care2</a>
+    </section>
+
+</main>
+
+<footer id="contact" class="footer">
+
+    <div class="footer-top">
+        <div class="footer-brand">
+            <img src="/static/images/nature-matters-logo1.png" alt="Nature Matters Logo">
+        </div>
+
+        <div class="footer-contact">
+            <h4>Contact Us</h4>
+            <p>alev.tansel@gmail.com</p>
+
+            <div class="social-icons">
+                <a href="https://flipboard.com/" target="_blank" title="Flipboard"><i class="fa-brands fa-flipboard"></i></a>
+                <a href="https://www.reddit.com/r/environment/" target="_blank" title="Reddit"><i class="fa-brands fa-reddit-alien"></i></a>
+                <a href="https://www.youtube.com/results?search_query=environmental+news" target="_blank" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                <a href="https://www.linkedin.com/" target="_blank" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-features">
+        <div class="feature-item">
+            <div class="feature-icon"><i class="fa-solid fa-leaf"></i></div>
+            <div>
+                <h4>Real-time Updates</h4>
+                <p>Fresh environmental news from RSS sources.</p>
+            </div>
+        </div>
+
+        <div class="feature-item">
+            <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <div>
+                <h4>Trusted Sources</h4>
+                <p>Curated climate, wildlife and environment stories.</p>
+            </div>
+        </div>
+
+        <div class="feature-item">
+           
+           <div class="feature-icon"><i class="fa-solid fa-bullhorn"></i></div>
+            <div>
+                <h4>Take Action</h4>
+                <p>Connect with petitions and environmental campaigns.</p>
+            </div>
+        </div>
+
+        <div class="feature-item">
+            <div class="feature-icon"><i class="fa-solid fa-earth-americas"></i></div>
+            <div>
+                <h4>Protect Our Planet</h4>
+                <p>Stay aware and support meaningful change.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <div class="footer-copy">
+            © 2026 Nature Matters. All rights reserved.
+            <span class="divider">|</span>
+            Created and maintained by Alev Tansel.
+            <span class="footer-flamingo">🌿</span>
+        </div>
+
+        <div class="footer-bottom-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Use</a>
+            <a href="/contact">Contact</a>
+        </div>
+    </div>
+
+</footer>
+</body>
+</html>

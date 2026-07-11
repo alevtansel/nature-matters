@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conservation | Nature Matters</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    <style>
+        .climate-search-page {
+            min-height: 78vh;
+            padding: 70px 24px 40px;
+            background: #071a12;
+            color: #ffffff;
+        }
+
+        .climate-search-hero {
+            max-width: 780px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .climate-search-hero h1 {
+            font-size: 42px;
+            margin-bottom: 26px;
+            color: #ffffff;
+        }
+
+        .climate-quote {
+            font-size: 20px;
+            line-height: 1.6;
+            color: #f3f4f6;
+            font-style: italic;
+            margin-bottom: 8px;
+        }
+
+        .quote-author {
+            font-size: 15px;
+            color: #cbd5e1;
+            margin-bottom: 38px;
+        }
+
+        .google-search-box {
+            max-width: 690px;
+            margin: 0 auto;
+            display: flex;
+            background: #ffffff;
+            border-radius: 999px;
+            overflow: hidden;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+        }
+
+        .google-search-box input {
+            flex: 1;
+            padding: 17px 24px;
+            border: none;
+            outline: none;
+            font-size: 16px;
+            color: #1f2937;
+        }
+
+        .google-search-box button {
+            padding: 0 30px;
+            border: none;
+            background: #1e3a8a;
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .google-search-box button:hover {
+            background: #172554;
+        }
+
+        .keyword-footer {
+            max-width: 900px;
+            margin: 150px auto 0;
+            padding-top: 18px;
+            border-top: 1px solid rgba(255, 255, 255, 0.16);
+        }
+
+        .keyword-footer h3 {
+            font-size: 12px;
+            color: #cbd5e1;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .keyword-footer p {
+            font-size: 12px;
+            line-height: 1.7;
+            color: #94a3b8;
+            text-align: justify;
+        }
+
+        @media (max-width: 700px) {
+            .climate-search-hero h1 {
+                font-size: 32px;
+            }
+
+            .climate-quote {
+                font-size: 17px;
+            }
+
+            .google-search-box {
+                border-radius: 18px;
+                flex-direction: column;
+            }
+
+            .google-search-box button {
+                padding: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+<div class="logo">
+    <img src="/static/images/navbar-logo.png" alt="Nature Matters">
+</div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/climate">Climate</a>
+        <a href="/conservation">Conservation</a>
+        <a href="/environment">Environment</a>
+        <a href="/wildlife">Wildlife</a>
+        <a href="https://www.care2.com/" target="_blank">Petitions</a>
+        <a href="/contact">Contact</a>
+    </nav>
+</header>
+
+<main class="climate-search-page">
+
+    <section class="climate-search-hero">
+
+        <h1>Latest Conservation News</h1>
+        
+
+        <p class="climate-quote">
+            "What you do makes a difference, and you have to decide what kind of difference you want to make."
+            
+        </p>
+
+        <p class="quote-author">—Jane Goodall</p>
+
+        <form class="google-search-box" onsubmit="return searchConservationNews(event)">
+            <input 
+                type="text"
+                id="conservationSearchInput"
+                placeholder="Search conservation news..."
+                
+                
+            >
+
+            <button type="submit">Search</button>
+        </form>
+
+    </section>
+
+    <section class="keyword-footer">
+        <h3>Popular Search Keywords</h3>
+
+        <p>
+         Biodiversity, Forest Conservation, Habitat Protection, Wetlands,
+         National Parks, Ecosystem Restoration, Reforestation, Protected Areas.
+        </p>
+    </section>
+
+</main>
+
+<script>
+
+function searchConservationNews(event) {
+    event.preventDefault();
+
+    const userQuery = document
+        .getElementById("conservationSearchInput")
+        .value.trim();
+
+    if (userQuery === "") {
+        alert("Oops! Please enter a conservation-related search term.");
+        return false;
+    }
+
+    const allowedKeywords = [
+        "conservation",
+        "biodiversity",
+        "forest",
+        "habitat",
+        "ecosystem",
+        "wetland",
+        "restoration",
+        "reforestation",
+        "protected",
+        "national park",
+        "nature",
+        "land",
+        "ocean",
+        "marine"
+    ];
+
+    const searchText = userQuery.toLowerCase();
+
+    const valid = allowedKeywords.some(keyword =>
+        searchText.includes(keyword)
+    );
+
+    if (!valid) {
+        alert(
+            "Oops!\n\nPlease use a proper conservation-related search term.\n\nExamples:\n• Forest Conservation\n• Biodiversity\n• Habitat Protection\n• Ecosystem Restoration"
+        );
+        return false;
+    }
+
+    const googleUrl =
+        "https://www.google.com/search?tbm=nws&q=" +
+        encodeURIComponent(userQuery);
+
+    window.open(googleUrl, "_blank");
+
+    return false;
+}
+</script>
+ 
+</body>
+</html>
