@@ -1,0 +1,74 @@
+/* ===========================
+   Nature Matters Legal Pages
+=========================== */
+
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#f5f5f5;
+    color:#222;
+}
+
+.legal-container{
+    max-width:900px;
+    margin:50px auto;
+    padding:45px;
+    background:#ffffff;
+    border-radius:12px;
+    box-shadow:0 5px 18px rgba(0,0,0,.10);
+    position:relative;
+}
+.home-icon{
+    font-size:20px;
+}
+
+.home-icon:hover{
+    color:#1b5e20;
+}
+
+.legal-container h1{
+    text-align:center;
+    color:#1f3d2b;
+    margin-bottom:10px;
+}
+
+.last-updated{
+    text-align:center;
+    color:#666;
+    margin-bottom:25px;
+}
+
+.legal-content{
+    line-height:1.9;
+}
+
+.legal-content h2{
+    color:#2e7d32;
+    margin-top:35px;
+}
+
+.legal-footer{
+    text-align:center;
+    margin-top:60px;
+    color:#777;
+    font-size:14px;
+}
+
+hr{
+    border:none;
+    border-top:1px solid #ddd;
+    margin:30px 0;
+}
+
+.legal-card{
+    margin-bottom:20px;
+}
+
+
+.legal-card ul{
+    padding-left:20px;
+}
+
+.legal-card li{
+    margin-bottom:8px;
+}

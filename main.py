@@ -2,7 +2,6 @@ from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
-
 from news_engine import get_news
 
 app = FastAPI()
@@ -19,7 +18,6 @@ def fallback_news(category_name):
         "link": "#",
         "published": ""
     }]
-
 
 @app.get("/", response_class=HTMLResponse)
 def home(request: Request):
@@ -52,7 +50,6 @@ def home(request: Request):
         }
     )
 
-
 @app.get("/test-news")
 def test_news():
     return {
@@ -62,6 +59,25 @@ def test_news():
         "wildlife": get_news("wildlife")
     }
 
+@app.get("/privacy", response_class=HTMLResponse)
+def privacy(request: Request):
+    return templates.TemplateResponse(
+        request=request,
+        name="privacy.html",
+        context={
+            "request": request
+        }
+    )
+
+@app.get("/terms", response_class=HTMLResponse)
+def terms(request: Request):
+    return templates.TemplateResponse(
+        request=request,
+        name="terms.html",
+        context={
+            "request": request
+        }
+    )
 
 @app.get("/debug-home", response_class=HTMLResponse)
 def debug_home():
