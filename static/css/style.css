@@ -17,7 +17,10 @@ body{
 .logo{
     display:flex;
     align-items:center;
+    margin-left:-35px
 }
+
+
 
 .logo img{
     height:32px;
@@ -516,7 +519,7 @@ body{
 }
 
 .nm-category-box h3{
-    margin:0 0 6px;
+    margin:0 0 16px;
     color:#ffffff;
     font-size:16px;
 }
@@ -548,8 +551,8 @@ body{
     margin:0 auto 30px;
     display:flex;
     justify-content:space-between;
-    align-items:center;
-    gap:50px;
+    align-items:flex-start;
+    gap:80px;
 }
 
 .footer-brand{
@@ -557,7 +560,7 @@ body{
 }
 
 .footer-brand img{
-    width:29x;
+    width:260px;
     height:auto;
     display:block;
 }
@@ -569,12 +572,13 @@ body{
     display:flex;
     flex-direction:column;
     justify-content:center;
+    margin-top:18px;
 
 }
 
 .footer-contact h4{
     color:#ffffff;
-    font: size 16px;
+    font-size:16px;
     margin:0 0 4px;
 }
 
@@ -665,4 +669,37 @@ body{
 .back-home:hover,
 .back-home:hover i{
     color:#7ee787;
+}
+
+.footer-contact a {
+    color: #7ee787;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-contact a:hover {
+    color: #a8f0b5;
+    text-decoration: underline;
+}
+
+.contact-email a {
+    color: #7ee787;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.contact-email a:hover {
+    color: #a8f0b5;
+    text-decoration: underline;
+}
+
+/* Social icons - final white color */
+.footer .social-icons a,
+.footer .social-icons a i {
+    color: #ffffff !important;
+}
+
+.footer .social-icons a:hover,
+.footer .social-icons a:hover i {
+    color: #ffffff !important;
 }
