@@ -79,6 +79,17 @@ def terms(request: Request):
         }
     )
 
+@app.get("/licenses", response_class=HTMLResponse)
+def licenses(request: Request):
+    return templates.TemplateResponse(
+        request=request,
+        name="licenses.html",
+        context={
+            "request": request
+        }
+    )
+
+
 @app.get("/debug-home", response_class=HTMLResponse)
 def debug_home():
     return """
