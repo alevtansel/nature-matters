@@ -113,6 +113,15 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="/static/css/mobile.css">
+    <link rel="stylesheet" href="/static/css/mobile-categories.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script src="/static/js/mobile-menu.js" defer></script>
+
+
 </head>
 
 <body>
@@ -120,7 +129,21 @@
 <header class="navbar">
    <div class="logo">
     <img src="/static/images/navbar-logo.png" alt="Nature Matters">
-</div> 
+</div>
+<!-- MOBILE MENU BUTTON -->
+
+<button class="mobile-menu-btn"
+        id="mobileMenuButton"
+        type="button"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="mobileMenu"
+        hidden>
+
+    <i class="fa-solid fa-bars"></i>
+
+</button>
+
     <nav>
         <a href="/">Home</a>
         <a href="/climate">Climate</a>
@@ -131,6 +154,72 @@
         <a href="/contact">Contact</a>
     </nav>
 </header>
+<!-- MOBILE NAVIGATION -->
+
+<div class="mobile-menu" id="mobileMenu" hidden>
+
+    <nav class="mobile-navigation" aria-label="Mobile navigation">
+
+        <a href="/">
+            <i class="fa-solid fa-house"></i>
+            Home
+            <i class="fa-solid fa-chevron-right"></i>
+        </a>
+
+        <a href="/climate">
+            <i class="fa-solid fa-mountain"></i>
+            Climate
+            <i class="fa-solid fa-chevron-right"></i>
+        </a>
+
+        <a href="/conservation">
+            <i class="fa-solid fa-paw"></i>
+            Conservation
+            <i class="fa-solid fa-chevron-right"></i>
+        </a>
+
+        <a href="/environment">
+            <i class="fa-solid fa-leaf"></i>
+            Environment
+            <i class="fa-solid fa-chevron-right"></i>
+        </a>
+
+        <a href="/wildlife">
+            <i class="fa-solid fa-fish"></i>
+            Wildlife
+            <i class="fa-solid fa-chevron-right"></i>
+        </a>
+
+        <a href="https://www.care2.com/"
+           target="_blank" rel="noopener noreferrer">
+            <i class="fa-solid fa-clipboard-check"></i>
+            Petitions
+            <i class="fa-solid fa-chevron-right"></i>
+        </a>
+
+        <a href="/contact">
+            <i class="fa-regular fa-envelope"></i>
+            Contact
+            <i class="fa-solid fa-chevron-right"></i>
+        </a>
+
+    </nav>
+
+    <!-- MOBILE PETITIONS -->
+
+    <a href="https://www.care2.com/"
+       class="mobile-petition-banner"
+       target="_blank"
+       rel="noopener noreferrer">
+
+        <span class="mobile-petition-button">
+            View Petitions
+            <i class="fa-solid fa-arrow-right"></i>
+        </span>
+
+    </a>
+
+</div>s
 
 <main class="climate-search-page">
 

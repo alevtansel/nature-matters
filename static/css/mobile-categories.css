@@ -1,0 +1,121 @@
+/* =========================================
+   NATURE MATTERS
+   MOBILE CATEGORY PAGES V1.0
+   Alev Tansel
+   ========================================= */
+
+@media screen and (max-width: 768px) {
+
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+    }
+
+    /* CATEGORY PAGES */
+
+    .climate-search-page,
+    .conservation-search-page,
+    .environment-search-page,
+    .wildlife-search-page {
+        width: 100%;
+        min-height: auto;
+        padding: 28px 18px 30px;
+        margin: 0;
+    }
+
+    /* CATEGORY HEADINGS */
+
+    .climate-search-hero h1,
+    .conservation-search-hero h1,
+    .environment-search-hero h1,
+    .wildlife-search-hero h1 {
+        font-size: 30px;
+        line-height: 1.25;
+        margin: 12px 0 20px;
+        text-align: center;
+        color: #ffffff;
+    }
+
+    /* QUOTATIONS */
+
+    .climate-quote,
+    .conservation-quote,
+    .environment-quote,
+    .wildlife-quote {
+        font-size: 17px;
+        line-height: 1.6;
+        text-align: center;
+        margin: 0 0 10px;
+    }
+
+    .quote-author {
+        font-size: 15px;
+        margin: 0 0 28px;
+        text-align: center;
+    }
+
+    /* SEARCH BOX */
+
+    .google-search-box {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        max-width: 100%;
+        margin: 0 auto;
+        border-radius: 16px;
+        overflow: hidden;
+    }
+
+    .google-search-box input {
+        width: 100%;
+        min-width: 0;
+        padding: 16px;
+        font-size: 16px;
+    }
+
+    .google-search-box button {
+        width: 100%;
+        padding: 15px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    /* POPULAR SEARCH KEYWORDS */
+
+    .keyword-footer {
+        width: 100%;
+        max-width: 100%;
+        margin: 35px auto 0;
+        padding: 18px 0;
+    }
+
+    .keyword-footer h3 {
+        font-size: 14px;
+        margin: 0 0 12px;
+        text-align: left;
+        color: #ffffff;
+    }
+
+    .keyword-footer p {
+        font-size: 13px;
+        line-height: 1.7;
+        text-align: left;
+        overflow-wrap: anywhere;
+        color: #cbd5e1;
+    }
+
+}
+/* MOBILE MENU DISPLAY CONTROL */
+
+@media screen and (max-width: 768px) {
+
+    body.mobile-menu-open .climate-search-page,
+    body.mobile-menu-open .conservation-search-page,
+    body.mobile-menu-open .environment-search-page,
+    body.mobile-menu-open .wildlife-search-page {
+        display: none;
+    }
+
+}
